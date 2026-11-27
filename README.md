@@ -11,7 +11,7 @@ Leia isto primeiro. Contexto completo do projeto em poucas linhas.
 
 ## O que este repositório é (e não é)
 
-- **É**: protótipo visual **só front-end**, feito para **apresentação/defesa do TCC**. Estilo **Mágico de Oz**: parece funcionar, mas tudo é simulado.
+- **É**: protótipo visual **só front-end**, feito para **apresentação/defesa do TCC**. Estilo **Mágico de Oz**.
 - **Não é**: plataforma real. Não há back-end, banco de dados, API, login real, IA real nem pagamento.
 - Tecnologia: **HTML + CSS + JavaScript puro**. Sem framework, sem build, sem dependência npm.
 - Abra `inquira_prototipo.html` no navegador. Pronto.
