@@ -11,14 +11,11 @@ Leia isto primeiro. Contexto completo do projeto em poucas linhas.
 
 ## O que este repositório é (e não é)
 
-- **É**: protótipo visual **só front-end**, feito para **apresentação/defesa do TCC**. Estilo **Mágico de Oz**.
+- **É**: protótipo visual **só front-end**, feito para **apresentação e defesa do TCC** feito no modelo de MVP **Mágico de Oz**.
 - **Não é**: plataforma real. Não há back-end, banco de dados, API, login real, IA real nem pagamento.
-- Tecnologia: **HTML + CSS + JavaScript puro**. Sem framework, sem build, sem dependência npm.
-- Abra `inquira_prototipo.html` no navegador. Pronto.
+- Tecnologia: **HTML + CSS + JavaScript**. Sem framework, build, ou dependência npm.
 
 ## Metodologia do MVP
-
-O protótipo segue o método **Mágico de Oz**: a interface parece funcionar, mas o funcionamento é simulado por trás. Etapas, na mesma ordem do slide 4 da apresentação (`INQUIRA.pptx`):
 
 1. **Levantar**: formulário com o público-alvo, para entender necessidades (desmotivação, foco, interesse por jogos, personalização).
 2. **Priorizar**: Matriz MoSCoW, mantendo só o essencial para a demonstração. Outras ferramentas de planejamento: metas SMART, Mapa da Empatia e Matriz CSD (slide 2).
@@ -26,27 +23,20 @@ O protótipo segue o método **Mágico de Oz**: a interface parece funcionar, ma
 4. **Simular**: dados fixos e respostas prontas, sem back-end, banco de dados, API, login real ou IA real.
 5. **Explicar**: em cada tela, dois balões separam o que é **MVP** (como funciona neste protótipo) do que seria a **plataforma de fato** (proposta futura).
 
-O que o protótipo **não** é: não coleta dados, não substitui testes com usuários reais e não comprova a eficácia pedagógica. Em textos do TCC, descreva-o como demonstração da proposta.
+O protótipo **não** coleta dados, **não** substitui testes com usuários reais e **não** comprova a eficácia pedagógica.
 
 ## Arquivos
 
 | Arquivo | Função |
 |---|---|
-| `inquira_prototipo.html` | Estrutura: barra superior, celular com as 9 telas, balões de apoio |
+| `index.html` | Estrutura: barra superior, celular com as 9 telas, balões de apoio |
 | `style.css` | Todo o visual: variáveis de cor/fonte, celular, telas, balões |
 | `script.js` | Navegação, interações simuladas, textos dos balões (`notes`) |
-| `INQUIRA.pptx` | Apresentação do TCC. Slide 4 = metodologia do MVP (ver seção acima) |
-| `logo-inquira.png` | Logo. Não vem no pacote. O usuário coloca na mesma pasta |
+| `logo-inquira.png` | Representação da logo e ícone da Inquira |
 
 Fonte **Comfortaa** vem do Google Fonts (precisa de internet). Sem internet, cai em `sans-serif`. Times New Roman é fonte do sistema.
 
 ## Layout da página
-
-```
-[logo INQUIRA]  Título + Subtítulo   ‹ lista de seções ›   Tela n de N      ← .topbar
-[ celular (esquerda) ]                [ balão MVP  ]                         ← .stage
-                                      [ balão real ]
-```
 
 - `.topbar`: logo (`.stage-logo-row`), `#screenTitle` + subtítulo (`.stage-header`), setas e pílulas (`.controls`, `#pillTrack`), contador (`.stage-note`, `#screenIndex` / `#screenTotal`).
 - `.stage-left`: celular (`.phone-wrap` > `.phone` > `.phone-screen`). Altura se ajusta à janela (`clamp`) para evitar scroll da página.
@@ -101,7 +91,7 @@ Objeto `notes` no `script.js`. Uma chave por id de tela:
 - Para mudar de forma permanente, edite `notes`.
 - Os textos de `real` descrevem **propostas futuras**. Nunca apresente como implementado.
 
-## Identidade visual (obrigatória)
+## Identidade visual
 
 - Proporção de cor: **cinza escuro 60%**, **amarelo/dourado 20%**, **branco 10%**, 10% restantes em variações harmônicas das cores primárias.
 - Fontes, **somente estas duas**: **Times New Roman** (títulos, texto corporativo, elegância) e **Comfortaa** (apoio, destaques, tom moderno e amigável).
@@ -113,32 +103,16 @@ Objeto `notes` no `script.js`. Uma chave por id de tela:
 ## Escopo — status das funcionalidades
 
 - **Implementado (simulado no protótipo)**: as 9 telas acima.
-- **Proposto / futuro** (não existe aqui): login real, banco de dados, API, IA real, Speed Quiz e demais jogos educativos, tela de Progresso com histórico de atividade, grupos de estudo reais (com contas, banco de dados e comentários compartilhados entre pessoas), chat colaborativo, amigos, biblioteca digital, loja virtual, conteúdo premium, pagamento, doações, moderação de verdade (o botão Denunciar do protótipo só muda o texto na tela), certificação por instituições parceiras.
-- Em textos para o TCC, trate INQUIRA como proposta. Use "propõe", "busca", "pretende", "pode". Nunca afirme que resolve o problema.
+- **Proposto** (não existe aqui): sistema de login real, banco de dados, API, IA real, Speed Quiz e demais jogos educativos, tela de Progresso com histórico de atividade, grupos de estudo reais (com contas, banco de dados e comentários compartilhados entre pessoas), chat colaborativo, amigos, biblioteca digital, loja virtual, conteúdo premium, pagamento, doações, moderação de grupos (o botão Denunciar do protótipo só muda o texto na tela), certificação por instituições parceiras.
 
-## Regras para IAs que editam este projeto
+## Regras para agentes que editam este projeto
 
 1. Mantenha **HTML + CSS + JS puro**. Não troque a stack nem adicione framework sem motivo claro.
-2. Não mude cores nem fontes fora da identidade visual acima.
+2. Mantenha as cores e fontes da identidade visual acima.
 3. Não invente dados, estatísticas, autores ou funcionalidades reais. Tudo aqui é demonstração.
 4. Não apresente item simulado como real. Sempre separe **MVP** de **plataforma de fato**.
 5. Mantenha os `id` das telas e os nomes de função. HTML, `screens` e `notes` dependem deles.
 6. Nova tela: crie `div.screen` com `id="screen-..."`, adicione em `screens`, adicione bloco em `notes`.
-7. Nunca sugira guardar senha em texto puro. Considere LGPD. Dados de menores exigem cuidado extra.
-8. Prefira soluções simples e fáceis de explicar na defesa do TCC.
+7. Nunca sugira guardar senha em texto puro. Considere LGPD.
+8. Prefira soluções simples e fáceis.
 9. Idioma: português brasileiro.
-
-## Histórico de alterações
-
-- Adicionada a tela **Grupos** (9 telas): visão do estudante com Meus grupos / Explorar, entrar e sair, criar grupo, comentar, curtir e denunciar. É simulada: dados de exemplo no script, nada é salvo ou compartilhado, e a tela recomeça do zero ao ser aberta. Acesso pelo atalho "Grupos" na Home e pelas pílulas do topo.
-- Adicionado o **slide 4** à apresentação (`INQUIRA.pptx`), sobre a metodologia do MVP, e documentada a metodologia neste README.
-- Removidas as telas **Speed Quiz** e **Progresso** (HTML, CSS, JS e balões). O protótipo passou de 10 para 8 telas. Jogos educativos e histórico de atividade continuam como **proposta futura**. Estatísticas, conquistas e domínio por matéria permanecem na tela de Perfil.
-- A barra inferior do celular agora tem 4 itens: Início, Trilhas, IA e Perfil.
-- A Home mantém só o atalho do Simulado.
-
-## Pendências conhecidas
-
-- `logo-inquira.png` precisa estar na pasta. Sem ele, o logo some.
-- Comfortaa depende de internet para carregar.
-- Dados de exemplo (usuário, XP, ranking) são fixos e escritos no HTML.
-- Cronômetro do simulado só inicia ao abrir a tela de Simulado pela primeira vez.
