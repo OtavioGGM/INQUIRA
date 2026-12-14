@@ -49,7 +49,7 @@ function goTo(id){
    ========================================================= */
 const notes = {
   'screen-login': {
-    mvp:  {title:'Login simulado', text:'Formulário em HTML. O botão só alterna entre Entrar e Cadastrar com JS. Nenhum dado é enviado ou salvo.', tech:['HTML','CSS','JS']},
+    mvp:  {title:'Login simulado', text:'Formulário em HTML. O botão só alterna entre Entrar e Cadastrar com JS. Nenhum dado é enviado ou salvo.', tech:['FRONT-END']},
     real: {title:'Autenticação segura', text:'O back-end valida e-mail e senha. Senha guardada com hash, nunca em texto puro. Dados protegidos conforme a LGPD.', tech:['API','Banco de dados','Hash de senha']}
   },
   'screen-home': {
